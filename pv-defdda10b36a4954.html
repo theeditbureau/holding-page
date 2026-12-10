@@ -1,15 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><title>Private preview</title>
 <style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#f5eee9;font-family:Georgia,serif;color:#671112}form{text-align:center;padding:24px;max-width:320px}h1{font-weight:400;font-size:22px;letter-spacing:.08em}p{font:13px/1.5 sans-serif;color:#3a2a2a}input{width:100%;box-sizing:border-box;padding:12px;margin:12px 0;border:1px solid #671112;background:#fff;font-size:16px}button{padding:12px 28px;border:1px solid #671112;background:#671112;color:#f5eee9;font-size:14px;letter-spacing:.1em}#e{color:#a00;min-height:18px}</style></head><body><form id="f"><h1>THE EDIT BUREAU</h1><p>Private preview. Enter the code you were given.</p><input id="p" type="password" autocomplete="off" placeholder="Code" autofocus><div id="e"></div><button>OPEN</button></form>
 <script>
-const NM="pv-defdda10b36a4954-";
-document.getElementById('f').onsubmit=async ev=>{ev.preventDefault();const e=document.getElementById('e');e.textContent='Opening...';
-let cc;
-try{const get=async i=>{const r=await fetch(NM+i+'.bin?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('net');return new Uint8Array(await r.arrayBuffer())};
-const p0=await get(0);const bid=p0.slice(0,8),cnt=p0[8];const ps=[p0.slice(9)];
-for(let i=1;i<cnt;i++){const p=await get(i);if(p.slice(0,8).some((v,j)=>v!==bid[j])){e.textContent='Preview is updating, try again in a minute.';return}ps.push(p.slice(9))}
-const tot=ps.reduce((a,b)=>a+b.length,0);cc=new Uint8Array(tot);let o=0;for(const p of ps){cc.set(p,o);o+=p.length}}catch(x){e.textContent='Could not load, try again in a minute.';return}
-try{const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(document.getElementById('p').value.trim()),'PBKDF2',false,['deriveKey']);
-const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:cc.slice(0,16),iterations:250000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);
-const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:cc.slice(16,28)},k,cc.slice(28));
-const h=await new Response(new Blob([pt]).stream().pipeThrough(new DecompressionStream('gzip'))).text();document.open();document.write(h);document.close();}catch(x){e.textContent='Wrong code.'}};
+const p=document.getElementById('p'), f=document.getElementById('f'), e=document.getElementById('e');
+f.onsubmit=async ev=>{ev.preventDefault(); const code=p.value.trim(); p.value='';e.textContent='Opening…';f.querySelector('button').disabled=true;
+try{const parts=await Promise.all(['4-er31-lock-0.bin', '8-er31-lock-1.bin', '10-er31-lock-2.bin'].map(async url=>{const r=await fetch(url);if(!r.ok)throw Error('preview unavailable');return new Uint8Array(await r.arrayBuffer())}));const cc=new Uint8Array(parts.reduce((n,p)=>n+p.length,0));let offset=0;for(const part of parts){cc.set(part,offset);offset+=part.length;}const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveKey']); const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:cc.slice(0,16),iterations:600000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:cc.slice(16,28)},k,cc.slice(28));const html=await new Response(new Blob([pt]).stream().pipeThrough(new DecompressionStream('gzip'))).text();document.open();document.write(html);document.close();}catch(err){e.textContent='Wrong code or unsupported browser.';f.querySelector('button').disabled=false;p.focus();}};
 </script></body></html>

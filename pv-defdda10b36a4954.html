@@ -31,7 +31,7 @@ if(!desktopPairs.textContent.includes('figs.length<4'))throw Error('Unexpected i
 desktopPairs.textContent=desktopPairs.textContent.replace('figs.length<4','figs.length!==2').replace("var ord=(sec==='#edit')?[2,1,0,3]:[0,1,2,3];for(var q=0;q<4;q++)","var ord=(sec==='#edit')?[1,0]:[0,1];for(var q=0;q<2;q++)");
 css.textContent+='@media(min-width:820px){#create .lp2,#edit .lp2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:calc((100% - 14px)/2)}}';
 css.textContent+=`@media(min-width:820px){
-#pov{padding-top:0!important}
+#top.hero{background:#A26968!important}#pov .pov-blush{background:#671112!important}#pov{padding-top:0!important}
 #pov .pov-blush{background:#A26968;padding-top:clamp(20px,3.4vw,52px);padding-bottom:clamp(12px,1.8vw,26px)}
 #pov .wall{gap:8px!important}
 #create .lp2,#edit .lp2{gap:8px!important}

@@ -22,10 +22,32 @@ for(const [selector,keep] of [['#w2',[0,1]],['#w3',[1,2]]]){
 // Full-bleed opening: move the small mark from above the tiles to just below them.
 const povMark=d.querySelector('#pov .ebm'), povWall=d.querySelector('#pov .wall');
 if(povMark&&povWall){const wrap=d.createElement('div');wrap.className='ebm-below';povMark.replaceWith(wrap);wrap.appendChild(povMark);povWall.after(wrap);}
+// Blush colour block from the hero into the opening band, up to just above the mark.
+const povBlush=d.createElement('div');povBlush.className='pov-blush';
+const povWall2=d.querySelector('#pov .wall');
+if(povWall2){povWall2.before(povBlush);povBlush.append(povWall2);}
 const desktopPairs=d.querySelector('#lp-js');
 if(!desktopPairs.textContent.includes('figs.length<4'))throw Error('Unexpected image layout');
 desktopPairs.textContent=desktopPairs.textContent.replace('figs.length<4','figs.length!==2').replace("var ord=(sec==='#edit')?[2,1,0,3]:[0,1,2,3];for(var q=0;q<4;q++)","var ord=(sec==='#edit')?[1,0]:[0,1];for(var q=0;q<2;q++)");
 css.textContent+='@media(min-width:820px){#create .lp2,#edit .lp2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:calc((100% - 14px)/2)}}';
+css.textContent+=`@media(min-width:820px){
+#pov{padding-top:0!important}
+#pov .pov-blush{background:#A26968;padding-top:clamp(20px,3.4vw,52px);padding-bottom:clamp(12px,1.8vw,26px)}
+#pov .wall{gap:8px!important}
+#create .lp2,#edit .lp2{gap:8px!important}
+section.work>div>div.grid{gap:8px!important}
+#practice{padding-left:0!important;padding-right:0!important}
+#practice .in.l.pr{max-width:none!important;grid-template-columns:minmax(300px,34vw) 1fr!important;column-gap:0!important;align-items:start!important}
+#practice .in.l.pr>div:first-of-type{width:100%;aspect-ratio:2/3}
+#practice .duo{width:100%!important;max-width:none!important}
+#practice .in.l.pr img.por{border-left:0!important;object-position:50% 20%!important}
+#practice .in.l.pr>div:last-of-type{padding:clamp(8px,2vw,32px) clamp(28px,4vw,64px);align-self:center}
+#create .lp2,#edit .lp2{max-width:none!important;width:100vw!important;margin-left:calc(50% - 50vw)!important;margin-right:calc(50% - 50vw)!important;grid-template-columns:repeat(2,1fr)!important}
+#create .lp2 .w2f,#edit .lp2 .w2f{width:100%}
+#create .lp2 img,#edit .lp2 img{width:100%;height:clamp(320px,32.5vw,560px);object-fit:cover}
+section.work>div>div.grid{width:100vw!important;margin-left:calc(50% - 50vw)!important;margin-right:calc(50% - 50vw)!important;grid-template-columns:repeat(3,1fr)!important}
+section.work .tile{width:100%!important}
+}`;
 document.open();document.write('<!doctype html>'+d.documentElement.outerHTML);document.close();
 }catch(err){e.textContent='Wrong code or preview temporarily unavailable.';b.disabled=false;v.focus();}};
 </script></body></html>

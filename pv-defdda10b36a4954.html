@@ -48,6 +48,38 @@ section.work>div>div.grid{gap:8px!important}
 section.work>div>div.grid{width:100vw!important;margin-left:calc(50% - 50vw)!important;margin-right:calc(50% - 50vw)!important;grid-template-columns:repeat(3,1fr)!important}
 section.work .tile{width:100%!important}
 }`;
+css.textContent+=`@media(min-width:820px){
+body{background:#671112!important}
+#practice,#create,#edit,section.work,#services,#contact,#founder,.svcduo,#w2,#rb,#brk,.brk2{background:#671112!important;background-image:none!important}
+#practice,#create,#edit,section.work,#services,#contact,#founder{color:#F5EEE9}
+#practice h2,#create h2,#edit h2,section.work h2,#services h2,#contact h2,#founder h2,#founder h2.ftitle,.svc h3,.dsc h3,#founder .ftxt p,#founder .q cite span,.fsig,.fcap-script{color:#F5EEE9!important}
+#practice p,#create p,#edit p,section.work p,#services p,#contact p,#founder p,.acb p{color:#F5EEE9!important}
+#practice .sub,#create .sub,#edit .sub{color:#F5EEE9!important}
+#practice .sub2,#create .sub2,#edit .sub2{color:#B89985!important}
+#practice .k,#create .k,#edit .k,section.work .k,#services .k,#contact .k,#founder .k{color:#B89985!important}
+#practice .k:after,#create .k:after,#edit .k:after,section.work .k:after,#services .k:after,#founder .k:after,#practice .in.l.pr .sub:last-child:before{background:#B89985!important}
+.script,.script.w2s{color:#B89985!important}
+.tile{background:transparent!important}
+.tile figcaption b{color:#F5EEE9!important}
+.tile figcaption span{color:#DED8C5!important}
+.tile figcaption em{color:#B89985!important}
+.tile.cta{background:#671112!important;border-color:#B89985!important}
+.tile.cta i,.tile.cta a{color:#B89985!important}
+.band,.eband,.eband:before,.eband:after{background:#671112!important}
+.band h2,.band p,.band h2 span{color:#B89985!important}
+.svc .for,.dn,.ach .dn,.ach .da,.svc-close{color:#B89985!important}
+.ach .ah3{color:#F5EEE9!important}
+.ach .pl{color:#B89985!important}
+#contact.contact{background:#671112!important}
+#contact h2,#contact.contact b,#contact.contact a,#contact .script{color:#F5EEE9!important}
+#contact.contact a{border-color:#B89985!important}
+footer{background:#4d0d0e!important;color:#B89985!important}
+.ffr{background:#8a5c4f!important}
+.ffr figcaption{color:#F5EEE9!important}
+#pov{background:#F5EEE9!important}
+#pov h2,#pov .ptx{color:#671112!important}
+#pov .pcap{background:#DED8C5!important;color:#671112!important;padding:24px 28px!important;display:block!important;margin-left:-28px!important;margin-right:-28px!important}
+}`;
 document.open();document.write('<!doctype html>'+d.documentElement.outerHTML);document.close();
 }catch(err){e.textContent='Wrong code or preview temporarily unavailable.';b.disabled=false;v.focus();}};
 </script></body></html>

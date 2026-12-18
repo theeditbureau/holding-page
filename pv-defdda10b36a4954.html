@@ -13,12 +13,15 @@ const d=new DOMParser().parseFromString(h,'text/html');
 const nav=d.querySelector('nav.nav'); nav.replaceChildren();
 for(const [label,target] of [['The Practice','practice'],['Services','services'],['Experience','experience'],['Contact','contact']]){const a=d.createElement('a');a.href='#'+target;a.textContent=label;nav.appendChild(a);}
 const band=d.createElement('div');band.id='nlban';band.textContent='PRIVATE PREVIEW · NOT LIVE · ORIGINAL IMAGES FOR REFERENCE';d.body.prepend(band);
-const css=d.createElement('style');css.textContent='#nlban{background:#671112;color:#F5EEE9;text-align:center;font-family:Lato,EBL,sans-serif;font-size:10px;letter-spacing:.3em;text-transform:uppercase;padding:8px 12px}html{scroll-behavior:auto!important;}@media(max-width:819px){.nav{font-size:9px;letter-spacing:.09em;gap:8px;padding:16px 6px}}';d.body.append(css);
+const css=d.createElement('style');css.textContent='#nlban{background:#671112;color:#F5EEE9;text-align:center;font-family:Lato,EBL,sans-serif;font-size:10px;letter-spacing:.3em;text-transform:uppercase;padding:8px 12px}html{scroll-behavior:auto!important;}@media(max-width:819px){.nav{font-size:9px;letter-spacing:.09em;gap:8px;padding:16px 6px}}';css.textContent+=`@media(min-width:820px){#pov{padding-left:0!important;padding-right:0!important}#pov .in.pov{display:block!important;max-width:none!important;width:100%}#pov .wall{margin-left:0;margin-right:0;margin-bottom:0!important}#pov .in.pov [class*=tx],#pov .in.pov .k,#pov .in.pov .pcap,#pov .ebm-below{max-width:none!important;width:min(1040px,calc(100% - 48px));margin-left:auto!important;margin-right:auto!important;box-sizing:border-box}#pov .ebm-below{display:flex;justify-content:flex-end;padding-top:16px}#pov .ebm-below .ebm{position:static;display:block;width:68px;height:auto;opacity:.85;margin:0}#pov .in.pov .k{display:block;margin-top:30px}}`;d.body.append(css);
 // Keep the approved pair in each wall before rendering either layout.
 for(const [selector,keep] of [['#w2',[0,1]],['#w3',[1,2]]]){
  const figures=[...d.querySelectorAll(selector+' .w2f')]; if(figures.length!==4)throw Error('Unexpected gallery');
  figures.forEach((item,index)=>{if(!keep.includes(index))item.remove();});
 }
+// Full-bleed opening: move the small mark from above the tiles to just below them.
+const povMark=d.querySelector('#pov .ebm'), povWall=d.querySelector('#pov .wall');
+if(povMark&&povWall){const wrap=d.createElement('div');wrap.className='ebm-below';povMark.replaceWith(wrap);wrap.appendChild(povMark);povWall.after(wrap);}
 const desktopPairs=d.querySelector('#lp-js');
 if(!desktopPairs.textContent.includes('figs.length<4'))throw Error('Unexpected image layout');
 desktopPairs.textContent=desktopPairs.textContent.replace('figs.length<4','figs.length!==2').replace("var ord=(sec==='#edit')?[2,1,0,3]:[0,1,2,3];for(var q=0;q<4;q++)","var ord=(sec==='#edit')?[1,0]:[0,1];for(var q=0;q<2;q++)");

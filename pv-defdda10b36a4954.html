@@ -113,7 +113,7 @@ for(const k in ALT){const el=d.querySelector(k);if(el)el.setAttribute('alt',ALT[
 const WH=[...d.querySelectorAll('section.work h2')].find(x=>/selection of projects/i.test(x.textContent||''));
 if(WH)WH.remove();
 const STY=d.createElement('style');
-STY.textContent='.svcduo .duo{display:flex!important;justify-content:center!important;align-items:flex-start!important;gap:0!important}.svcduo .duo figure:nth-of-type(2){display:none!important}.svcduo .duo figure:nth-of-type(1){width:100%!important;max-width:340px!important;margin:0 auto!important}@media (max-width:819px){section.work{background:#671112!important}section.work .tile{background:transparent!important}section.work .tile figcaption{color:#DED8C5!important}section.work .tile figcaption b{color:#F5EEE9!important}section.work .tile figcaption span{color:#DED8C5!important}section.work .tile figcaption em{color:#B89985!important}}';
+STY.textContent='.svcduo .duo{display:flex!important;justify-content:center!important;align-items:flex-start!important;gap:0!important}.svcduo .duo figure:nth-of-type(2){display:none!important}.svcduo .duo figure:nth-of-type(1){width:100%!important;max-width:340px!important;margin:0 auto!important}section.work{background:#671112!important}';
 d.head.appendChild(STY);
 document.open();document.write('<!doctype html>'+d.documentElement.outerHTML);document.close();
 }catch(err){e.textContent='Wrong code or preview temporarily unavailable.';b.disabled=false;v.focus();}};

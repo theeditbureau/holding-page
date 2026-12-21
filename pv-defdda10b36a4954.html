@@ -24,7 +24,8 @@ const put=(sel,src)=>{const im=d.querySelector(sel);if(im){im.src=src;im.removeA
 put('#pov .wall .wl:first-child img',SC1);put('#create .pair img',SC2);put('#edit .pair img',SC3);
 
 const topEl=d.querySelector('#top');if(topEl)topEl.insertBefore(heroFig,topEl.firstChild);
-const css=d.createElement('style');css.textContent=BANNER_CSS+CD_CSS;d.head.append(css);
+const V23="/* ===== v23: one cabernet chapter on cream ===== */\n#pov{background:var(--cd-cream)!important}\n#pov .wall{background:var(--cd-cream)!important;padding:0 0 clamp(14px,3vw,28px)!important}\n#pov .wall .wl:first-child img{object-position:50% 42%!important}\n#pov h2,#pov h2 span{color:var(--cd-ink)!important}\n#pov p,#pov .ptx p,#pov .pcap p{color:var(--cd-body)!important}\n#pov .pcap{border-top:1px solid rgba(82,23,28,.22)!important}\n#services{background:var(--cd-cream)!important;border-top:1px solid rgba(82,23,28,.16)!important}\n#services h2,#services .ah3,#services .svc-close{color:var(--cd-ink)!important}\n#services .acb p{color:var(--cd-body)!important}\n#services .dsc{border-bottom:1px solid rgba(82,23,28,.16)!important}\n#experience{background:var(--cd-cream)!important;border-top:1px solid rgba(82,23,28,.16)!important}\n#experience h2{color:var(--cd-ink)!important}\n/* original editorial styling pair removed: not client work, not the founder */\n.svcduo{display:none!important}";
+const css=d.createElement('style');css.textContent=BANNER_CSS+CD_CSS+V23;d.head.append(css);
 document.open();document.write('<!doctype html>'+d.documentElement.outerHTML);document.close();
 }catch(err){e.textContent='Wrong code or preview temporarily unavailable.';b.disabled=false;v.focus();}};
 </script></body></html>
